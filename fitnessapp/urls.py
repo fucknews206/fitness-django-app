@@ -20,4 +20,10 @@ from django.urls import path,include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('health/', include('health.urls')),
+    path('', include('users.urls')),
+    path('admin/', admin.site.urls),
+    path('admin-dashboard/', admin_views.admin_dashboard, name='admin_dashboard'),
+    path('admin-dashboard/workout/add/', admin_views.admin_workout_add, name='admin_workout_add'),
+    path('admin-dashboard/workout/<int:workout_id>/edit/', admin_views.admin_workout_edit, name='admin_workout_edit'),
+    path('admin-dashboard/workout/<int:workout_id>/delete/', admin_views.admin_workout_delete, name='admin_workout_delete'),
 ]
